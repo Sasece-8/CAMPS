@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Leave Applications</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 30px;
+      color: #343a40;
+    }
+    table {
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    th, td {
+      vertical-align: middle !important;
+    }
+    th {
+      background-color: #f1f1f1;
+    }
+    .btn-view, .btn-approve, .btn-reject {
+      border-radius: 20px;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+    }
+    .btn-view {
+      background-color: #007bff;
+      color: white;
+    }
+    .btn-view:hover {
+      background-color: #0056b3;
+    }
+    .btn-approve {
+      background-color: #28a745;
+      color: white;
+    }
+    .btn-approve:hover {
+      background-color: #218838;
+    }
+    .btn-reject {
+      background-color: #dc3545;
+      color: white;
+    }
+    .btn-reject:hover {
+      background-color: #c82333;
+    }
+    .badge-status {
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+    .badge-approved {
+      background-color: #28a745;
+    }
+    .badge-notApproved {
+      background-color: #dc3545;
+    }
+    .badge-pending {
+      background-color: #ffc107;
+      color: #212529;
+    }
+    .actions-wrapper {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge-custom-rejected {
+  background-color: #e74c3c; /* Custom red */
+  color: white;
+}
+
+  </style>
+</head>
+
+<body>
+  <%- include("./includes/navbar.ejs") %>
+
+  <div class="container">
+    <h1>Leave Applications</h1>
+
+    <div class="table-responsive">
+        <h1>Hostel Leaves</h1>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Student Name</th>
+                <th>Roll No</th>
+                <th>Room No</th>
+                <th>Purpose</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+                <th>No. of Days</th>
+                <th>Surity</th>
+                <th>Contact</th>
+                <!-- <th>Document</th> -->
+                <th>Status</th>
+                <!-- <th>Action</th> -->
+                <!-- <th>View</th> -->
+                <th>Dashboard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% hostelLeaves.forEach(app => { %>
+                <tr>
+                  <td><%= app.studentName %></td>
+                  <td><%= app.rollNo %></td>
+                  <td><%= app.roomNo %></td>
+                  <td><%= app.purpose %></td>
+                  <td><%= new Date(app.departureDateTime).toLocaleString() %></td>
+                  <td><%= new Date(app.arrivalDateTime).toLocaleString() %></td>
+                  <td><%= app.noOfDays %></td>
+                  <td><%= app.surityName %></td>
+                  <td><%= app.surityContact %></td>
+
+                  <td>
+                    <span class="badge badge-status 
+                      <%= app.adminHodStatus === 'approved' ? 'badge-approved' : 
+                          app.adminHodStatus === 'rejected' ? 'badge-custom-rejected' : 
+                          'badge-pending' %>">
+                      <%= app.adminHodStatus === 'approved' ? 'Approved' : 
+                          app.adminHodStatus === 'rejected' ? 'Rejected' : 
+                          'Pending' %>
+                    </span>
+                  </td>
+
+                  <td>
+                    <a class="btn btn-view btn-sm" href="/dashboard/<%= app._id %>">Dashboard</a> 
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+
+      <h1>Academic Leaves</h1>
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th>Date</th>
+            <th>Student Name</th>
+            <th>Branch/Semester</th>
+            <th>Roll No</th>
+            <th>Days Requested</th>
+            <th>Leave From</th>
+            <th>Leave To</th>
+            <th>Reason</th>
+            <!-- <th>VIEW</th> -->
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% academicLeaves.forEach(leave => { %>
+            <tr>
+              <td><%= new Date(leave.date).toLocaleDateString() %></td>
+              <td><%= leave.studentName %></td>
+              <td><%= leave.branchSemester %></td>
+              <td><%= leave.rollNo %></td>
+              <td><%= leave.daysRequested %></td>
+              <td><%= new Date(leave.leaveFrom).toLocaleDateString() %></td>
+              <td><%= new Date(leave.leaveTo).toLocaleDateString() %></td>
+              <td><%= leave.reason %></td>
+              <td>
+                <span class="badge badge-status 
+                  <%= leave.adminHodStatus === 'approved' ? 'badge-approved' : 
+                      leave.adminHodStatus === 'rejected' ? 'badge-custom-rejected' : 
+                      'badge-pending' %>">
+                  <%= leave.adminHodStatus === 'approved' ? 'Approved' : 
+                      leave.adminHodStatus === 'rejected' ? 'Rejected' : 
+                      'Pending' %>
+                </span>
+              </td>
+              
+              <td>
+                <a class="btn btn-view btn-sm" href="/dashboardAcademic/<%= leave._id %>">Dashboard</a> 
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

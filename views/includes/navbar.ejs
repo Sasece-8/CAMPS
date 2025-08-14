@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="https://upload.wikimedia.org/wikipedia/en/8/83/Indian_Institute_of_Information_Technology%2C_Una_logo.png" alt="IIIT Una Logo" width="40" class="me-2">
+      <span class="fw-bold">CAMS Dashboard</span>
+    </a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+        <!-- <li class="nav-item"><a class="nav-link" href="#">Leave Status</a></li> -->
+        <!-- <li class="nav-item"><a class="nav-link" href="#">Profile</a></li> -->
+        <li class="nav-item"><a class="nav-link" href="/student/dashboard">Student</a></li>
+        <li class="nav-item"><a class="nav-link" href="/attendant/applications">Attendant</a></li>
+        
+        <!-- ✅ Admin Button -->
+        <li class="nav-item"><a class="nav-link" href="/admin">Admin</a></li>
+  
+        <li class="nav-item dark-toggle nav-link" onclick="toggleDarkMode()"><i class="bi bi-moon-stars-fill"></i></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li><a class="dropdown-item" href="#">Logout</a></li>
+            <li><a class="dropdown-item" href="/auth/google">Login</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  

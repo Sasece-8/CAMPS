@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Hostel Leave Application</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .container {
+      max-width: 700px;
+    }
+    .card {
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    input[disabled], textarea[disabled] {
+      background-color: #e9ecef !important;
+    }
+  </style>
+</head>
+<body>
+
+  <%- include("./includes/navbar.ejs") %>
+
+  <div class="container mt-5">
+    <div class="text-center">
+      <h2 class="fw-bold">Indian Institute of Information Technology Una</h2>
+      <h4 class="text-muted">View Hostel Leave Application (admin)</h4>
+    </div>
+
+    <div class="card mt-4 p-4">
+      <form>
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-person-fill"></i> Name of Student</label>
+          <input type="text" class="form-control" value="<%= application.studentName %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-hash"></i> Roll No.</label>
+          <input type="text" class="form-control" value="<%= application.rollNo %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-house-door-fill"></i> Room No./Hostel Name</label>
+          <input type="text" class="form-control" value="<%= application.roomNo %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-pencil-square"></i> Purpose of Leave</label>
+          <textarea class="form-control" rows="3" disabled><%= application.purpose %></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-calendar-check"></i> Date & Time of Departure</label>
+          <input type="text" class="form-control" value="<%= new Date(application.departureDateTime).toLocaleString() %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-calendar-event"></i> Date & Time of Expected Arrival</label>
+          <input type="text" class="form-control" value="<%= new Date(application.arrivalDateTime).toLocaleString() %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-clock"></i> No. of Days</label>
+          <input type="text" class="form-control" value="<%= application.noOfDays %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-person-check-fill"></i> Name of Surety</label>
+          <input type="text" class="form-control" value="<%= application.surityName %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-telephone-fill"></i> Contact Number of Surety</label>
+          <input type="text" class="form-control" value="<%= application.surityContact %>" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label"><i class="bi bi-pencil"></i> Signature of the Student</label>
+          <input type="text" class="form-control" value="<%= application.studentSignature %>" disabled>
+        </div>
+
+        <% if (application.documentPath) { %>
+          <div class="mb-3">
+            <label class="form-label"><i class="bi bi-file-earmark-arrow-up"></i> Uploaded Document</label><br>
+            <a href="<%= application.documentPath %>" target="_blank" class="btn btn-outline-primary">
+              <i class="bi bi-file-earmark-text"></i> View Document
+            </a>
+          </div>
+        <% } %>
+      </form>
+
+      <!-- Approve and Reject buttons -->
+      <div class="mb-3 text-center d-flex justify-content-center gap-3">
+        <form action="/applications/<%= application._id %>/adminApprove" method="POST">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-circle"></i> Approve
+          </button>
+        </form>
+
+        <form action="/applications/<%= application._id %>/adminReject" method="POST">
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-x-circle"></i> Reject
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-3 text-muted">
+      <p>&copy; <%= new Date().getFullYear() %> IIIT Una CAMS</p>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
